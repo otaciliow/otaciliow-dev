@@ -6,7 +6,7 @@ interface PrivateProps {
     children: ReactNode;
 }
 
-export function Private({children}: PrivateProps): any {
+export function Private({children}: PrivateProps): ReactNode {
     const { signed, loadingAuth } = useContext(AuthContext);
 
     if (loadingAuth) {
