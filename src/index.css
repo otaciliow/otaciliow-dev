@@ -10,17 +10,187 @@
     --color-dark-primary:  #212529;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #263238;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
 body.dark {
     background-color: #333333;
-    color: #ffffff;
+    color: #f8fafc;
 }
 
 body.no-scroll {
     overflow: hidden;
 }
 
+button,
+a,
+input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #00b4d8;
+    outline-offset: 3px;
+}
+
+section {
+    scroll-margin-top: 5.5rem;
+}
+
+.site-shell {
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+.hero-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-section::before,
+.hero-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    width: 22rem;
+    height: 22rem;
+    right: -9rem;
+    top: 7rem;
+    background: radial-gradient(circle, rgba(0, 180, 216, 0.14), rgba(0, 180, 216, 0) 68%);
+}
+
+.hero-section::after {
+    width: 16rem;
+    height: 16rem;
+    left: -10rem;
+    bottom: 1rem;
+    background: radial-gradient(circle, rgba(0, 150, 199, 0.11), rgba(0, 150, 199, 0) 70%);
+}
+
+body.dark .hero-section::before {
+    background: radial-gradient(circle, rgba(173, 232, 244, 0.10), rgba(173, 232, 244, 0) 68%);
+}
+
+body.dark .hero-section::after {
+    background: radial-gradient(circle, rgba(0, 180, 216, 0.10), rgba(0, 180, 216, 0) 70%);
+}
+
+.section-kicker {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.gradient-name {
+    background-image: linear-gradient(110deg, #263238 20%, #0077b6 78%, #00b4d8 100%);
+    background-clip: text;
+    color: transparent;
+}
+
+body.dark .gradient-name {
+    background-image: linear-gradient(110deg, #ffffff 20%, #ade8f4 78%, #00b4d8 100%);
+}
+
+.gradient-button {
+    background-image: linear-gradient(110deg, #0077b6, #0096c7);
+    box-shadow: 0 10px 24px rgba(0, 119, 182, 0.18);
+}
+
+.gradient-button:hover {
+    background-image: linear-gradient(110deg, #0096c7, #00b4d8);
+}
+
+.profile-gradient {
+    background-image: linear-gradient(145deg, rgba(202, 240, 248, 0.82), rgba(255, 255, 255, 0.96));
+}
+
+body.dark .profile-gradient {
+    background-image: linear-gradient(145deg, rgba(0, 150, 199, 0.10), rgba(33, 37, 41, 0.98));
+}
+
+.technology-gradient {
+    background-image: linear-gradient(110deg, rgba(202, 240, 248, 0.72), rgba(173, 232, 244, 0.28));
+}
+
+body.dark .technology-gradient {
+    background-image: linear-gradient(110deg, rgba(0, 180, 216, 0.14), rgba(173, 232, 244, 0.06));
+}
+
+.project-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(173, 232, 244, 0.16), transparent 48%);
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+}
+
+.project-card:hover::after,
+.project-card:focus-visible::after {
+    opacity: 1;
+}
+
+body.dark .project-card::after {
+    background: linear-gradient(135deg, rgba(0, 180, 216, 0.10), transparent 48%);
+}
+
+.contact-gradient {
+    background-image: linear-gradient(120deg, #0077b6, #0096c7 58%, #00b4d8);
+}
+
+body.dark .contact-gradient {
+    background-image: linear-gradient(120deg, rgba(0, 119, 182, 0.34), rgba(0, 150, 199, 0.18) 58%, rgba(0, 180, 216, 0.14));
+}
+
+.surface-card {
+    border: 1px solid rgba(0, 150, 199, 0.22);
+    box-shadow: 0 12px 32px rgba(0, 119, 182, 0.08);
+}
+
+body.dark .surface-card {
+    border-color: rgba(173, 232, 244, 0.16);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.project-slide {
+    height: 100%;
+}
+
+.project-card {
+    height: 100%;
+    overflow: hidden;
+}
+
+.project-card-image {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
 .swiper-pagination-bullets {
-    bottom: -5px !important;
+    bottom: 0 !important;
 }
 
 .gradient-text {
@@ -30,5 +200,20 @@ body.no-scroll {
 }
 
 body.dark .gradient-text {
-    background-image: linear-gradient(to right, #0096c7, #ade8f4)
+    background-image: linear-gradient(to right, #0096c7, #ade8f4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }

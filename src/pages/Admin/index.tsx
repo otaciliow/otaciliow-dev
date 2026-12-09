@@ -73,8 +73,9 @@ export function Admin() {
 
                 setProfile(userInfos)
 
-            } catch (error: any) {
-                console.log(`Erro" Status: ${error.status}`)
+            } catch (error: unknown) {
+                const status = typeof error === 'object' && error !== null && 'status' in error ? error.status : 'desconhecido';
+                console.log(`Erro no perfil. Status: ${String(status)}`)
             }
     
             try {
@@ -91,8 +92,9 @@ export function Admin() {
 
                 setRepos(fetchedRepos)
                 
-            } catch (error: any) {
-                console.log(`Erro" Status: ${error.status}`)
+            } catch (error: unknown) {
+                const status = typeof error === 'object' && error !== null && 'status' in error ? error.status : 'desconhecido';
+                console.log(`Erro nos repositórios. Status: ${String(status)}`)
             }
         }
         fetchRepos()
@@ -102,7 +104,7 @@ export function Admin() {
         const linksRef = collection(db, 'active-display')
 
         const unsub = onSnapshot(linksRef, (snapshot) => {
-            let lista = [] as ReposProps[];
+            const lista = [] as ReposProps[];
 
             snapshot.forEach((doc) => {
                 lista.push({

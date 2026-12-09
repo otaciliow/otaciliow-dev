@@ -1,19 +1,19 @@
 import { useContext } from 'react';
-import { RegisterOptions, UseFormRegister } from 'react-hook-form';
+import { FieldPath, FieldValues, RegisterOptions, UseFormRegister } from 'react-hook-form';
 
 import { ThemeContext } from '../../contexts/themeContext';
 
-interface InputProps {
+interface InputProps<TFieldValues extends FieldValues> {
     type: string;
     placeholder: string;
-    name: string;
-    register: UseFormRegister<any>;
+    name: FieldPath<TFieldValues>;
+    register: UseFormRegister<TFieldValues>;
     error?: string
-    rules?: RegisterOptions;
+    rules?: RegisterOptions<TFieldValues>;
     label?: string;
 }
 
-export function Input({type, placeholder, name, register, error, rules, label}: InputProps) {
+export function Input<TFieldValues extends FieldValues>({type, placeholder, name, register, error, rules, label}: InputProps<TFieldValues>) {
     const { theme } = useContext(ThemeContext);
     return (
         <>
